@@ -51,6 +51,9 @@ const projectTranslationsId: Record<
     title?: string;
     description?: string;
     fullDescription?: string;
+    businessQuestions?: string[];
+    keyInsights?: HighlightItem[];
+    methodology?: ProcessStep[];
   }
 > = {
   1: {
@@ -59,6 +62,35 @@ const projectTranslationsId: Record<
       'Website portofolio modern yang responsif dan interaktif untuk menampilkan rekam jejak, keahlian teknis, dan proyek kreatif saya sebagai pengembang.',
     fullDescription:
       'Untuk membangun representasi digital yang kuat, saya merancang dan mengembangkan website portofolio pribadi dengan estetika modern dark/emerald. Platform ini menjadi pusat utama bagi perekrut dan klien untuk melihat keahlian teknis, studi kasus terperinci, dan hasil proyek nyata secara langsung tanpa hambatan.',
+    businessQuestions: [
+      'Bagaimana menampilkan keahlian lintas disiplin (Web Dev, UI/UX, Data Science, QA) secara terpadu dan profesional?',
+      'Bagaimana menyajikan pratinjau proyek instan dan studi kasus mendalam tanpa perlu memuat ulang halaman?',
+      'Bagaimana memastikan aksesibilitas maksimal dan kecepatan memuat yang sangat cepat di semua perangkat?'
+    ],
+    keyInsights: [
+      {
+        title: 'Estetika Glassmorphism & Emerald Modern',
+        description: 'Merancang visual kelas atas dengan gradien halus, kontras gelap/terang yang elegan, dan mikro-interaksi responsif.'
+      },
+      {
+        title: 'Modal Studi Kasus Interaktif',
+        description: 'Membangun popup interaktif komprehensif yang memungkinkan perekrut melihat metrik, metodologi, dan tautan live secara instan.'
+      },
+      {
+        title: 'Arsitektur Performa Tinggi',
+        description: 'Memanfaatkan Vite dan pustaka ringan untuk bundling cepat dan waktu rendering awal mendekati nol milidetik.'
+      },
+      {
+        title: 'Konversi Klien & Rekruter Langsung',
+        description: 'Mengintegrasikan formulir kontak langsung, tautan CV, dan WhatsApp untuk mempermudah komunikasi penawaran kerja.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Wireframing UI', description: 'Merancang struktur tata letak dan token warna sistem desain di Figma.' },
+      { step: '02', title: 'Frontend Modular', description: 'Mengimplementasikan komponen React modular dengan keamanan tipe TypeScript.' },
+      { step: '03', title: 'Styling Responsif', description: 'Menerapkan sistem flexbox dan grid Tailwind CSS untuk kompatibilitas lintas layar.' },
+      { step: '04', title: 'Optimasi & Deploy', description: 'Mengoptimalkan ukuran berkas produksi dan mendeploy ke GitHub Pages & Vercel.' }
+    ]
   },
   2: {
     title: 'Quote Generator Interaktif',
@@ -66,6 +98,31 @@ const projectTranslationsId: Record<
       'Aplikasi web interaktif yang menyajikan kutipan inspiratif harian berdasarkan kategori suasana hati (mood), dilengkapi fitur salin dan berbagi ke media sosial.',
     fullDescription:
       'Saya mengembangkan aplikasi web interaktif untuk menghadirkan inspirasi harian bagi pengguna. Dengan mengintegrasikan REST API, aplikasi ini memungkinkan pengguna menyaring kutipan sesuai suasana hati dan langsung membagikannya ke media sosial, memadukan fungsi teknis dengan desain yang ramah pengguna.',
+    businessQuestions: [
+      'Bagaimana menghadirkan inspirasi harian dengan penyaringan konten berbasis suasana hati (mood)?',
+      'Bagaimana mempermudah proses membagikan kutipan ke media sosial dan papan klip di ponsel maupun desktop?',
+      'Bagaimana menangani latensi API secara anggun dengan indikator pemuatan (loading state)?'
+    ],
+    keyInsights: [
+      {
+        title: 'Pengambilan Data REST API Dinamis',
+        description: 'Integrasi REST API asinkron untuk mengambil kutipan inspiratif terkini secara dinamis.'
+      },
+      {
+        title: 'Fitur Berbagi & Salin Instan',
+        description: 'Mengintegrasikan Web Share API dan tombol salin satu-klik untuk meningkatkan interaksi pengguna.'
+      },
+      {
+        title: 'Sistem Filter Suasana Hati',
+        description: 'Mengelompokkan kutipan berdasarkan kondisi emosional untuk refleksi diri yang lebih relevan.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Integrasi API', description: 'Menghubungkan REST API kutipan dengan penanganan cadangan data JSON.' },
+      { step: '02', title: 'Manajemen State', description: 'Mengelola filter suasana hati aktif dan status pemuatan kerangka antarmuka.' },
+      { step: '03', title: 'Fitur Sosial', description: 'Mengimplementasikan pemicu Web Share API dan Clipboard API.' },
+      { step: '04', title: 'Penyempurnaan UI', description: 'Menerapkan gaya glassmorphism dan transisi animasi yang halus.' }
+    ]
   },
   3: {
     title: 'Sistem Desain JAKI',
@@ -73,6 +130,31 @@ const projectTranslationsId: Record<
       'Panduan dan sistem desain komprehensif untuk memastikan konsistensi visual serta efisiensi kolaborasi antara tim desainer dan pengembang.',
     fullDescription:
       'Untuk ekosistem Jakarta Smart City (JAKI), saya mengembangkan sistem desain komprehensif guna menjaga keselarasan pada berbagai produk digital. Saya membuat dan mendokumentasikan pustaka komponen UI terstandarisasi mulai dari tipografi hingga sistem grid, yang menyatukan bahasa visual dan mempercepat alur kerja antara tim desain dan engineer hingga 40%.',
+    businessQuestions: [
+      'Bagaimana menstandarisasi komponen antarmuka pengguna pada berbagai layanan publik digital pemerintah?',
+      'Bagaimana merampingkan alur serah terima (handoff) antara desainer UI dan tim pengembang frontend?',
+      'Bagaimana menegakkan kontras warna yang mudah diakses dan skala tipografi yang nyaman dibaca?'
+    ],
+    keyInsights: [
+      {
+        title: 'Pustaka Komponen Komprehensif',
+        description: 'Membangun komponen Figma modular dengan Auto-Layout penuh, varian status interaktif, dan token yang dapat digunakan kembali.'
+      },
+      {
+        title: 'Identitas Merek Terpadu',
+        description: 'Menetapkan skala tipografi, sistem palet warna, dan panduan mikro-interaksi standar untuk ekosistem JAKI.'
+      },
+      {
+        title: 'Standarisasi Token Desain',
+        description: 'Memetakan nilai warna, jarak (spacing), dan bayangan ke token kode untuk implementasi rekayasa langsung.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Riset & Audit', description: 'Mengaudit komponen antarmuka JAKI yang ada untuk menemukan inkonsistensi UX.' },
+      { step: '02', title: 'Fondasi Token', description: 'Menentukan skala tipografi, palet warna, dan variabel jarak modular.' },
+      { step: '03', title: 'Pembuatan Komponen', description: 'Membangun pustaka komponen fleksibel dengan varian Figma dan status interaktif.' },
+      { step: '04', title: 'Dokumentasi', description: 'Menerbitkan panduan penggunaan terperinci untuk tim desainer dan engineer.' }
+    ]
   },
   4: {
     title: 'Sakuin - Landing Page Fintech',
@@ -80,6 +162,31 @@ const projectTranslationsId: Record<
       'Landing page profesional untuk aplikasi manajemen keuangan pribadi, dirancang untuk membangun kepercayaan pengguna dan menonjolkan fitur pencatatan aset.',
     fullDescription:
       'Saya merancang landing page profesional untuk Sakuin, sebuah aplikasi manajemen keuangan pribadi. Melalui pemilihan palet warna yang terpercaya dan tata letak terstruktur, saya menonjolkan fitur pengelolaan aset utama guna menumbuhkan rasa percaya pengguna serta meningkatkan literasi finansial dengan komunikasi visual yang jelas.',
+    businessQuestions: [
+      'Bagaimana merancang landing page fintech yang langsung membangun rasa percaya dan kejelasan finansial?',
+      'Bagaimana menyajikan fitur pencatatan anggaran yang kompleks melalui visual hero section yang bersih?',
+      'Bagaimana mengonversi pengunjung umum menjadi pengguna aktif aplikasi mobile?'
+    ],
+    keyInsights: [
+      {
+        title: 'Bahasa Visual Terpercaya',
+        description: 'Memanfaatkan kombinasi warna zamrud tua dan abu-abu slate untuk mengomunikasikan stabilitas dan keamanan finansial.'
+      },
+      {
+        title: 'Hero Section Berorientasi Konversi',
+        description: 'Menempatkan tombol CTA strategis untuk mengarahkan pengguna mencoba aplikasi dan mengeksplorasi fitur.'
+      },
+      {
+        title: 'Kartu Fitur Interaktif',
+        description: 'Menonjolkan modul pelacakan pengeluaran, wawasan anggaran bulanan, dan fitur tabungan otomatis.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Riset Persona', description: 'Mengidentifikasi kebutuhan inti pengguna dalam pencatatan pengeluaran harian.' },
+      { step: '02', title: 'Desain High-Fidelity', description: 'Merancang bagian landing page dengan menekankan keamanan data dan kemudahan pakai.' },
+      { step: '03', title: 'Implementasi Web', description: 'Membangun halaman web responsif dengan efek scroll yang halus dan performa tinggi.' },
+      { step: '04', title: 'Deployment', description: 'Menerbitkan build produksi di platform cloud Vercel agar dapat diakses publik seketika.' }
+    ]
   },
   5: {
     title: 'Konsep Platform E-Voting (Pemilu)',
@@ -87,6 +194,31 @@ const projectTranslationsId: Record<
       'Konsep landing page modern untuk platform pemilihan umum digital yang berfokus pada kejelasan informasi, keamanan identitas, dan transparansi publik.',
     fullDescription:
       'Saya mengonsepkan platform pemilihan umum digital modern yang bertujuan meningkatkan transparansi dan partisipasi masyarakat. Saya merancang landing page yang bersih dan informatif untuk memecah proses pemilu yang kompleks menjadi langkah-langkah sederhana, menghadirkan pengalaman voting yang lebih mudah diakses dan terpercaya bagi publik.',
+    businessQuestions: [
+      'Bagaimana membuat e-voting digital mudah diakses dan dipahami oleh pemilih dari seluruh kelompok usia?',
+      'Bagaimana meyakinkan pemilih secara visual terkait aspek keamanan data, verifikasi identitas, dan transparansi penghitungan suara?',
+      'Bagaimana menyusun informasi pemilu yang padat menjadi alur web yang rapi dan terstruktur?'
+    ],
+    keyInsights: [
+      {
+        title: 'Panduan Pemilih Langkah-demi-Langkah',
+        description: 'Membuat panduan visual terstruktur yang merinci alur pendaftaran, pemilihan surat suara, dan verifikasi akhir.'
+      },
+      {
+        title: 'Lencana Keamanan & Verifikasi',
+        description: 'Menampilkan indikator status verifikasi real-time untuk memperkuat rasa percaya masyarakat terhadap sistem.'
+      },
+      {
+        title: 'Antarmuka Kontras Tinggi Aksesibel',
+        description: 'Memastikan ukuran teks mudah dibaca dan kombinasi warna kontras memenuhi standar kenyamanan semua kalangan.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Pemetaan Perjalanan Pengguna', description: 'Memetakan alur onboarding pemilih, pemilihan paslon, dan konfirmasi bukti suara.' },
+      { step: '02', title: 'Tata Letak Wireframe', description: 'Menyusun kerangka tata letak berkontras tinggi untuk keterbacaan optimal.' },
+      { step: '03', title: 'Prototipe Interaktif', description: 'Menguji alur interaksi prototipe untuk akurasi voting dan kemudahan navigasi.' },
+      { step: '04', title: 'Iterasi Umpan Balik', description: 'Menyempurnakan hierarki visual berdasarkan masukan evaluasi pengujian pengguna.' }
+    ]
   },
   6: {
     title: 'Platform Web FoodGo',
@@ -94,6 +226,31 @@ const projectTranslationsId: Record<
       'Versi web responsif dari platform FoodGo yang menghadirkan katalog makanan terorganisir dan alur pemesanan intuitif pada layar lebar.',
     fullDescription:
       'Melengkapi ekosistem mobile, saya merancang platform web FoodGo untuk mengoptimalkan pengalaman pemesanan pengguna desktop. Saya membangun antarmuka katalog yang responsif dengan pencarian intuitif, pengelompokan menu yang jelas, dan ringkasan pesanan cepat, memastikan pengalaman merek yang selaras di semua perangkat.',
+    businessQuestions: [
+      'Bagaimana memperluas aplikasi makanan mobile menjadi platform web desktop berfitur lengkap?',
+      'Bagaimana mengoptimalkan tata letak layar lebar untuk menjelajah menu besar dan mengelola keranjang secara langsung?',
+      'Bagaimana menyederhanakan pencarian makanan dan penyaringan cepat berdasarkan kategori menu?'
+    ],
+    keyInsights: [
+      {
+        title: 'Arsitektur Kisi Tata Letak Ganda',
+        description: 'Merancang kisi produk layar lebar bersandingan dengan bilah samping keranjang pesanan untuk proses pemesanan tanpa hambatan.'
+      },
+      {
+        title: 'Sistem Filter & Pencarian Dinamis',
+        description: 'Menerapkan tab kategori instan, filter rentang harga, dan respon bilah pencarian real-time.'
+      },
+      {
+        title: 'Keselarasan Identitas Merek',
+        description: 'Menyelaraskan elemen visual desktop dengan token desain versi mobile demi pengalaman lintas platform yang harmonis.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Perencanaan UX Desktop', description: 'Mengadaptasi alur pemesanan mobile ke lingkungan peramban layar lebar.' },
+      { step: '02', title: 'Pembangunan Antarmuka', description: 'Membangun kisi menu responsif dan bilah ringkasan pesanan persisten.' },
+      { step: '03', title: 'Penyempurnaan Interaksi', description: 'Menambahkan animasi penambahan item dan pengontrol kuantitas pesanan yang cepat.' },
+      { step: '04', title: 'Pengujian Responsif', description: 'Memvalidasi tampilan antarmuka pada berbagai resolusi viewport monitor dan laptop.' }
+    ]
   },
   7: {
     title: 'Aplikasi Mobile FoodGo',
@@ -101,6 +258,31 @@ const projectTranslationsId: Record<
       'Antarmuka mobile ramah pengguna yang dirancang untuk pengalaman pesan-antar makanan tanpa hambatan dari pemilihan menu hingga pembayaran.',
     fullDescription:
       'Saya merancang antarmuka mobile end-to-end untuk layanan pesan-antar makanan, mengutamakan kenyamanan pengguna dan visual makanan yang menggugah selera. Dari autentikasi aman hingga alur pembayaran cepat dalam 3 langkah, saya menghadirkan perjalanan pengguna yang intuitif dengan estetika modern.',
+    businessQuestions: [
+      'Bagaimana meminimalkan hambatan alur pemesanan makanan pada perangkat mobile?',
+      'Bagaimana menyajikan fotografi makanan yang menggugah selera dengan opsi penyesuaian porsi yang jelas?',
+      'Bagaimana menyusun checkout keranjang belanja agar transaksi dapat diselesaikan dengan cepat?'
+    ],
+    keyInsights: [
+      {
+        title: 'Estetika Visual Menggugah Selera',
+        description: 'Menonjolkan visual hidangan berwarna hangat dengan tipografi kontras tinggi untuk menarik minat pemesanan.'
+      },
+      {
+        title: 'Ergonomi Navigasi Satu Ibu Jari',
+        description: 'Menempatkan elemen pencarian, keranjang, dan tombol pesan utama pada area jangkauan alami ibu jari pengguna.'
+      },
+      {
+        title: 'Lembar Modal Kustomisasi Cepat',
+        description: 'Menghadirkan bottom sheet interaktif untuk memilih ukuran porsi, level pedas, topping tambahan, dan catatan khusus.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Riset Kebutuhan Pengguna', description: 'Menganalisis kendala utama pada aplikasi pemesanan makanan populer dan membandingkan alur kompetitor.' },
+      { step: '02', title: 'Desain Alur Layar', description: 'Merancang alur onboarding, feed beranda, modal kustomisasi hidangan, dan layar checkout pembayaran.' },
+      { step: '03', title: 'Prototyping Interaktif', description: 'Membuat prototipe interaktif Figma untuk menguji kecepatan alur pemesanan secara nyata.' },
+      { step: '04', title: 'Pengujian Usabilitas', description: 'Menguji mikro-interaksi dan menyempurnakan posisi tombol navigasi checkout.' }
+    ]
   },
   8: {
     title: 'Sistem Rekomendasi Musik',
@@ -108,6 +290,36 @@ const projectTranslationsId: Record<
       'Riset Content-Based Filtering menggunakan Word Embeddings (GloVe, FastText, Word2Vec) berbobot TF-IDF, pengindeksan FAISS, dan evaluasi 5-Fold Cross Validation.',
     fullDescription:
       'Proyek riset ini mengimplementasikan sistem rekomendasi musik berbasis Content-Based Filtering dengan Word Embeddings untuk merepresentasikan lirik lagu. Mengevaluasi tiga model embedding (GloVe, FastText, Word2Vec) secara sistematis melalui 5-Fold Cross Validation (K=5, Top-K=20). GloVe unggul sebagai model terbaik dengan Hit Rate 92.65%, MRR 0.4886, dan skor NDCG 0.5792. Seluruh alur kerja—dari pembobotan TF-IDF dan pengindeksan vektor FAISS hingga UI interaktif Gradio—diterapkan langsung secara publik di Hugging Face Spaces.',
+    businessQuestions: [
+      'Bagaimana merepresentasikan pola semantik kompleks dalam lirik lagu menggunakan vector word embeddings?',
+      'Model word embedding mana (GloVe vs FastText vs Word2Vec) yang menghasilkan presisi rekomendasi paling tinggi?',
+      'Bagaimana mencapai pencarian kemiripan sub-milidetik pada vektor lirik dan audio berdimensi tinggi?',
+      'Bagaimana menerapkan alur rekomendasi NLP secara interaktif kepada publik melalui Hugging Face?'
+    ],
+    keyInsights: [
+      {
+        title: 'GloVe Meraih Kinerja Terbaik (Hit Rate 92.65%)',
+        description: 'GloVe mengungguli FastText (90.83%) dan Word2Vec (90.44%) pada 5-Fold Cross Validation dengan Top-K=20, MRR 0.4886, dan NDCG 0.5792.'
+      },
+      {
+        title: 'Vektor Lirik Berbobot TF-IDF',
+        description: 'Menerapkan pembobotan frekuensi kata term-frequency inverse-document-frequency pada vektor lirik untuk menonjolkan kata kunci khas genre.'
+      },
+      {
+        title: 'Pencarian Kemiripan Sub-Milidetik FAISS',
+        description: 'Memanfaatkan Facebook AI Similarity Search (FAISS) untuk pengambilan vektor jarak L2 dan Cosine super cepat pada katalog lagu besar.'
+      },
+      {
+        title: 'Deployment Cloud Otomatis di Hugging Face',
+        description: 'Mengemas modul riset ke dalam antarmuka interaktif Gradio Blocks dan mendeploynya ke Hugging Face Spaces.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Prapemrosesan Data', description: 'Memuat, membersihkan, dan menggabungkan fitur audio trek Spotify dengan korpus dataset lirik lagu.' },
+      { step: '02', title: 'Embedding & TF-IDF', description: 'Menghasilkan representasi vektor tertimbang TF-IDF untuk model GloVe, FastText, dan Word2Vec.' },
+      { step: '03', title: 'Evaluasi 5-Fold CV', description: 'Mengevaluasi kinerja rekomendasi secara ketat menggunakan metrik Hit Rate, MRR, dan NDCG.' },
+      { step: '04', title: 'Pengindeksan FAISS & Deploy', description: 'Mengindeks vektor embedding dengan FAISS dan mempublikasikan aplikasi web Gradio di Hugging Face.' }
+    ]
   },
   9: {
     title: 'Sistem Rekomendasi Film',
@@ -115,6 +327,36 @@ const projectTranslationsId: Record<
       'Sistem rekomendasi film hybrid yang transparan menggabungkan Matrix Factorization (40%) dan Content-Based Filtering (60%) dengan evaluasi temporal.',
     fullDescription:
       'Beyond Ratings adalah riset analisis data mendalam yang mengembangkan sistem rekomendasi film dengan penjelasan yang transparan. Solusi ini menerapkan Model Hybrid Berbobot menggabungkan Collaborative Filtering via Matrix Factorization (40%) dan Content-Based Filtering (60%) dengan alpha optimal (α = 0.4). Dirancang dengan pembagian data temporal ketat dan evaluasi uji terkunci (locked test), sistem menghasilkan 10 rekomendasi film teratas disertai alasan yang mudah dipahami manusia—merinci genre yang cocok, film referensi sebelumnya, dan skor kontribusi tiap model melalui aplikasi web Streamlit.',
+    businessQuestions: [
+      'Bagaimana mengatasi masalah cold-start dan kelangkaan data pada collaborative filtering tanpa mengorbankan akurasi?',
+      'Berapa bobot perpaduan optimal (α) antara Matrix Factorization dan Content-Based Filtering?',
+      'Bagaimana mengevaluasi sistem rekomendasi secara realistis menggunakan pemisahan data temporal dibanding pemisahan acak?',
+      'Bagaimana menghasilkan alasan rekomendasi yang transparan dan mudah dimengerti manusia untuk tiap film?'
+    ],
+    keyInsights: [
+      {
+        title: 'Arsitektur Hybrid Berbobot Optimal (α = 0.4)',
+        description: 'Menemukan bahwa kombinasi 40% Matrix Factorization dengan 60% Content-Based menghasilkan presisi peringkat tertinggi sekaligus menjaga cakupan katalog yang luas.'
+      },
+      {
+        title: 'Pemisahan Data Temporal & Pengujian Terkunci',
+        description: 'Mencegah kebocoran data (data leakage) dengan memisahkan riwayat pengembangan historis dari set pengujian akhir berbasis waktu.'
+      },
+      {
+        title: 'Mesin Rekomendasi Terjelaskan (Explainable AI)',
+        description: 'Menghitung rincian skor kontribusi masing-masing model, kesesuaian genre, dan film referensi kesukaan pengguna untuk transparansi penuh.'
+      },
+      {
+        title: 'Lapisan Antarmuka Interaktif Streamlit',
+        description: 'Membangun dashboard web responsif untuk menjelajahi profil pengguna, preferensi genre, dan penjelasan alasan di balik setiap rekomendasi.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Persiapan Dataset Temporal', description: 'Membuat partisi data pelatihan dan pengujian terkunci berdasarkan urutan stempel waktu riwayat rating.' },
+      { step: '02', title: 'Pemodelan Mesin Ganda', description: 'Melatih Matrix Factorization untuk pola rating pengguna dan TF-IDF Content-Based untuk metadata genre film.' },
+      { step: '03', title: 'Optimasi Bobot Alpha & Evaluasi', description: 'Mengoptimalkan bobot hybrid (α = 0.4) menggunakan metrik Precision@K, Recall@K, NDCG@K, dan Catalog Coverage.' },
+      { step: '04', title: 'Transparansi Alasan & Streamlit', description: 'Mengintegrasikan rincian skor komponen dan mendeploy aplikasi demo profil pengguna di Streamlit.' }
+    ]
   },
   10: {
     title: 'Sistem Rekomendasi Novel',
@@ -122,6 +364,41 @@ const projectTranslationsId: Record<
       'Sistem rekomendasi novel hybrid yang transparan menggabungkan Collaborative Filtering (90%) dan Content-Based Filtering (10%) dengan evaluasi cold-start dan analisis bias.',
     fullDescription:
       'Novel Recommender adalah riset analitika data untuk sistem rekomendasi novel Fantasy & Paranormal. Solusi ini menggabungkan Collaborative Filtering (90%) berbasis pola interaksi pembaca dan Content-Based Filtering (10%) representasi TF-IDF metadata buku, dengan alpha hybrid optimal (α = 0.90). Dievaluasi dengan Precision@K, Recall@K, NDCG@K, cakupan katalog, kebaruan (novelty), dan uji skenario cold-start. Model akhir menyajikan rekomendasi 10 novel teratas melalui web Streamlit dengan rincian skor hibrida yang transparan.',
+    businessQuestions: [
+      'Bagaimana menyeimbangkan Collaborative Filtering dan Content-Based Filtering untuk mengoptimalkan presisi peringkat rekomendasi?',
+      'Bagaimana performa kualitas rekomendasi (NDCG@K, Recall@K) pada kondisi cold-start dengan riwayat interaksi terbatas (1, 3, 5 buku)?',
+      'Apa saja trade-off antara relevansi, cakupan katalog, kebaruan (novelty), dan bias popularitas pada sistem rekomendasi novel?',
+      'Bagaimana menyajikan rincian skor rekomendasi Top-10 secara transparan dan mudah dipahami dalam aplikasi web interaktif?'
+    ],
+    keyInsights: [
+      {
+        title: 'Pembobotan Hybrid Optimal (α = 0.90)',
+        description: 'Menggabungkan 90% Collaborative Filtering dengan 10% Content-Based menghasilkan performa peringkat tertinggi (NDCG@10 = 13.0%, Recall@10 = 12.8%).'
+      },
+      {
+        title: 'Keunggulan Collaborative Filtering dalam Relevansi',
+        description: 'Collaborative filtering berbasis pengguna memberikan sinyal relevansi terkuat, mengungguli baseline Content-Based dan Popularity lebih dari 3 kali lipat dalam skor NDCG@10.'
+      },
+      {
+        title: 'Sinergi Content-Based untuk Cakupan & Kebaruan',
+        description: 'Representasi TF-IDF metadata buku memperluas cakupan katalog (44.9% CB vs 35.7% CF) dan kebaruan (12.4 CB vs 5.2 CF), membantu memunculkan novel long-tail.'
+      },
+      {
+        title: 'Ketahanan Cold-Start & Tren Peningkatan Skor',
+        description: 'Evaluasi pada profil interaksi minim menunjukkan perbaikan peringkat yang stabil seiring bertambahnya data riwayat (NDCG@10 meningkat dari 2.85% pada 1 interaksi menjadi 3.93% pada 5 interaksi).'
+      },
+      {
+        title: 'Transparansi Analisis Bias Popularitas',
+        description: 'Pengujian mendalam mengungkap bahwa 93.41% rekomendasi model hybrid berasal dari 20% novel terpopuler, memaparkan trade-off penting terkait kepadatan interaksi.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Ingesti & Pembersihan Data', description: 'Memproses dan menyaring 62.168 buku, 49.980 pengguna, dan 3.070.371 interaksi dalam domain novel Fantasy & Paranormal.' },
+      { step: '02', title: 'Pemodelan Mesin Ganda', description: 'Membangun matriks User-Item Cosine Similarity untuk CF dan matriks vektor TF-IDF (62.168 x 80.000) untuk metadata buku.' },
+      { step: '03', title: 'Optimasi Hybrid (α=0.90)', description: 'Menormalisasi skor komponen dan mengevaluasi kombinasi alpha terhadap metrik Precision@K, Recall@K, NDCG@K, Cakupan, dan Kebaruan.' },
+      { step: '04', title: 'Analisis Cold-Start & Bias', description: 'Menguji degradasi rekomendasi pada 1, 3, dan 5 interaksi serta mengukur konsentrasi bias popularitas 20% item teratas.' },
+      { step: '05', title: 'Deployment Streamlit', description: 'Membangun aplikasi web interaktif yang menampilkan Top-10 rekomendasi novel dengan rincian skor transparan (CF vs Content).' }
+    ]
   },
   11: {
     title: 'faiq-kun - Platform Streaming Anime',
@@ -129,6 +406,37 @@ const projectTranslationsId: Record<
       'Antarmuka web streaming anime modern tanpa iklan mengganggu, dilengkapi pemutaran instan tanpa login, penyimpanan progres lokal di peramban, jadwal tayang, dan pemilihan multi-server.',
     fullDescription:
       'faiq-kun adalah desain UI/UX web fidelitas tinggi yang diciptakan untuk penggemar anime yang menginginkan pengalaman menonton yang bersih dan bebas gangguan. Mengatasi masalah iklan pop-up agresif, waktu muat lambat, dan keharusan registrasi akun, platform ini mengusung ekosistem "100% Gratis & Tanpa Login". Pengalaman diperkuat oleh penyimpanan lokal peramban (local storage) yang secara otomatis mencatat waktu tonton dan riwayat tontonan langsung di peramban pengguna, didukung perutean multi-server (CDN Lokal Cepat, 1080p Ultra HD, dan mode hemat kuota), jadwal rilis mingguan (WIB), serta navigasi pintasan keyboard.',
+    businessQuestions: [
+      'Bagaimana menghilangkan hambatan pengguna saat menonton video streaming tanpa mewajibkan registrasi akun?',
+      'Bagaimana menyimpan riwayat tontonan dan penanda stempel waktu episode murni melalui penyimpanan lokal peramban (local storage)?',
+      'Bagaimana merancang jadwal rilis mingguan dan pemilih multi-server yang dioptimalkan untuk jalur ISP lokal Indonesia?',
+      'Bagaimana menstrukturkan penjelajahan konten melalui filter genre, sorotan tren, dan kontrol navigasi keyboard?'
+    ],
+    keyInsights: [
+      {
+        title: 'Pemutaran Instan Bebas Hambatan',
+        description: "Merancang model onboarding transparan 'Tanpa Perlu Login' di mana pengguna dapat langsung menonton episode tanpa terhalang gerbang registrasi atau iklan pop-up invasif."
+      },
+      {
+        title: 'Penyimpanan Progres Tontonan di Peramban',
+        description: "Menerapkan modul 'Lanjutkan Menonton' yang secara otomatis menyimpan progres episode, menit pemutaran, dan status penyelesaian langsung ke local storage peramban."
+      },
+      {
+        title: 'Jadwal Rilis Anime Terlokalisasi',
+        description: 'Menyusun kalender jadwal tayang terorganisir per hari dalam zona waktu WIB, memudahkan penggemar memantau rilis episode terbaru.'
+      },
+      {
+        title: 'Pemilihan Multi-Server & Kualitas Fleksibel',
+        description: 'Menyediakan pemilih server CDN lokal cepat, opsi aliran 1080p jernih, dan mode hemat kuota dengan indikator latensi yang jelas.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Riset Kendala Pengguna', description: 'Mengaudit platform streaming anime yang ada untuk memetakan keluhan seputar iklan pop-up, server lambat, dan kewajiban login.' },
+      { step: '02', title: 'Arsitektur Informasi', description: 'Menyusun alur pengguna utama: pemutaran instan, lanjut menonton, eksplorasi jadwal rilis, dan penyaringan genre.' },
+      { step: '03', title: 'Wireframing & UX Pemutar', description: 'Merancang tata letak desktop yang bersih dengan banner kontras tinggi, kartu episode rapi, dan tombol pintasan keyboard.' },
+      { step: '04', title: 'Sistem Desain & Tema Gelap', description: 'Menciptakan token UI yang kohesif, skala tipografi terbaca, indikator status aktif, serta lencana resolusi video.' },
+      { step: '05', title: 'Prototipe Interaktif Fidelitas Tinggi', description: 'Mengembangkan komponen Figma responsif dan status interaktif untuk pemilihan episode, pergantian server, dan filter pencarian.' }
+    ]
   },
   12: {
     title: 'Kopi & Flour - Artisan Roastery & Bakehouse',
@@ -136,6 +444,37 @@ const projectTranslationsId: Record<
       'Antarmuka web roastery kopi artisan dan toko roti sourdough yang memadukan kehangatan fungsional Nordik dengan estetika wabi-sabi Jepang, menghadirkan fitur pesan lebih awal dan eksplorasi lokasi fisik.',
     fullDescription:
       'Kopi & Flour adalah desain UI/UX web editorial e-commerce dan pengalaman merek untuk roastery kopi spesialti dan bakery sourdough. Berakar pada perpaduan kehangatan Skandinavia (hygge) dan ketenangan wabi-sabi Jepang, antarmuka ini menciptakan suasana digital yang tenang dan penuh kesadaran. Mengharmoniskan penceritaan artisan—menyoroti biji kopi single-origin beretika dan fermentasi dingin 72 jam—dengan kepraktisan komersial, menghadirkan sistem "Pesan Lebih Awal", katalog produksi harian, langganan biji kopi, dan panduan lokasi santai untuk gerai Senopati.',
+    businessQuestions: [
+      'Bagaimana menerjemahkan suasana sensorik gerai fisik artisan (aroma sourdough segar & seduhan kopi) ke dalam pengalaman merek digital?',
+      "Bagaimana menyeimbangkan penceritaan merek bertema slow-living dengan perjalanan pengguna 'Pesan Lebih Awal' yang efisien dan ramah konversi?",
+      'Bagaimana mengomunikasikan transparansi biji kopi single-origin, kemitraan petani beretika, dan jadwal produksi bakery batch kecil secara efektif?',
+      'Bagaimana merancang panduan lokasi gerai fisik yang tenang lengkap dengan jam operasional, ketersediaan tempat duduk, dan peta petunjuk arah?'
+    ],
+    keyInsights: [
+      {
+        title: 'Identitas Visual Harmonis Wabi-Sabi & Nordik',
+        description: 'Menciptakan palet warna organik, tipografi serif editorial elegan, dan ruang negatif lega yang mencerminkan ketenangan pagi dan keahlian artisan.'
+      },
+      {
+        title: 'Katalog Hidangan Batch Kecil Harian',
+        description: 'Menyusun menu dinamis dengan filter kategori (Filter Coffee, Artisan Bakes, Signatures) yang menampilkan waktu ekstraksi, durasi fermentasi, dan harga.'
+      },
+      {
+        title: 'Penceritaan Etika & Transparansi Asal Biji',
+        description: 'Mengintegrasikan modul nilai inti yang menonjolkan kemitraan perdagangan langsung di Aceh, Toraja, dan Sidama serta komitmen fermentasi 72 jam.'
+      },
+      {
+        title: 'Panduan Suaka Gerai Senopati',
+        description: 'Merancang penjelajah gerai khusus untuk gerai utama Senopati dengan status kapasitas tempat duduk real-time, jadwal restock roti, fasilitas, dan peta navigasi.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Eksplorasi Filosofi & Identitas Merek', description: 'Mendefinisikan gaya komunikasi merek seputar slow living, tekstur alami wabi-sabi, dan kehangatan fungsional Skandinavia.' },
+      { step: '02', title: 'Pemetaan Alur E-Commerce', description: 'Merampingkan alur pemesanan dari penjelajahan menu dan profil sangrai biji kopi hingga koordinasi pengambilan di gerai.' },
+      { step: '03', title: 'Tata Letak Editorial & Tipografi', description: 'Memadukan judul serif editorial yang anggun dengan sans-serif utilitarian bersih untuk harga, lencana status, dan spesifikasi rasa.' },
+      { step: '04', title: 'Sistem Desain & Pustaka Komponen', description: 'Membangun kartu auto-layout Figma, lencana chip (\'Musiman\', \'Terlaris\', \'Baru Dipanggang\'), dan varian status tombol.' },
+      { step: '05', title: 'Prototyping Interaktif Responsif', description: 'Membuat prototipe desktop dan mobile dengan fidelitas tinggi yang mendemonstrasikan filter menu, drawer keranjang, dan peta interaktif.' }
+    ]
   },
   13: {
     title: 'Pengujian QA & Test Case Web Sakuin',
@@ -143,6 +482,35 @@ const projectTranslationsId: Record<
       'Dokumentasi pengujian manual Software Quality Assurance dan perancangan matriks test case komprehensif untuk aplikasi web manajemen keuangan Sakuin.',
     fullDescription:
       'Proyek Software Quality Assurance terstruktur yang melaksanakan pengujian manual menyeluruh (end-to-end manual testing) pada platform manajemen keuangan Sakuin. Proyek ini mencakup perancangan skenario pengujian, pembuatan test case positif dan negatif, audit konsistensi UI/UX, verifikasi fungsional fitur, serta pelaporan defect yang terdokumentasi rapi dalam lembar kerja spreadsheet untuk memastikan keandalan sistem dan pengalaman pengguna yang optimal.',
+    businessQuestions: [
+      'Bagaimana merancang skenario pengujian terstruktur yang mencakup alur standar (positif) maupun kondisi batas tak terduga (negatif)?',
+      'Bagaimana memverifikasi responsivitas antarmuka, konsistensi gaya komponen, dan validasi input data di seluruh perjalanan pengguna?',
+      'Bagaimana mendokumentasikan test case secara terperinci dengan prasyarat, langkah pengujian, hasil yang diharapkan vs aktual, dan tingkat keparahan bug?'
+    ],
+    keyInsights: [
+      {
+        title: 'Arsitektur Matriks Test Case Terstruktur',
+        description: 'Merancang matriks pengujian komprehensif yang dikelompokkan berdasarkan modul, ID skenario pengujian, prasyarat, langkah uji, data uji, dan hasil yang diharapkan.'
+      },
+      {
+        title: 'Rangkaian Validasi Positif & Negatif',
+        description: 'Melaksanakan pengujian nilai batas (boundary value), batasan numerik transaksi, dan validasi formulir input untuk mendeteksi error aplikasi sejak dini.'
+      },
+      {
+        title: 'Audit Usabilitas Antarmuka & Lintas Perangkat',
+        description: 'Mengaudit responsivitas tata letak antarmuka, hierarki tipografi, dan konsistensi visual terhadap standar desain modern.'
+      },
+      {
+        title: 'Pelaporan Defect yang Dapat Ditindaklanjuti',
+        description: 'Mencatat tingkat keparahan defect (severity), langkah reproduksi bug, dan indikator pass/fail untuk mempermudah komunikasi dan perbaikan oleh pengembang.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Analisis Kebutuhan', description: 'Menganalisis fitur web Sakuin, alur perjalanan pengguna, dan logika bisnis transaksi keuangan inti.' },
+      { step: '02', title: 'Rencana & Desain Skenario Uji', description: 'Menyusun skenario pengujian yang mencakup onboarding, navigasi menu, pencatatan transaksi, dan pelacakan anggaran.' },
+      { step: '03', title: 'Eksekusi Test Case', description: 'Melaksanakan pengujian manual fungsional dan antarmuka secara sistematis, mencocokkan hasil aktual dengan spesifikasi.' },
+      { step: '04', title: 'Dokumentasi & Pelaporan', description: 'Menyusun matriks spreadsheet terstruktur lengkap dengan status kelulusan, catatan temuan, dan rekomendasi perbaikan.' }
+    ]
   },
 };
 
@@ -908,6 +1276,24 @@ const Projects: React.FC = () => {
       : (selectedProject.fullDescription || selectedProject.description)
     : '';
 
+  const selectedBusinessQuestions = selectedProject
+    ? language === 'id' && projectTranslationsId[selectedProject.id]?.businessQuestions
+      ? projectTranslationsId[selectedProject.id].businessQuestions!
+      : selectedProject.businessQuestions
+    : [];
+
+  const selectedKeyInsights = selectedProject
+    ? language === 'id' && projectTranslationsId[selectedProject.id]?.keyInsights
+      ? projectTranslationsId[selectedProject.id].keyInsights!
+      : selectedProject.keyInsights
+    : [];
+
+  const selectedMethodology = selectedProject
+    ? language === 'id' && projectTranslationsId[selectedProject.id]?.methodology
+      ? projectTranslationsId[selectedProject.id].methodology!
+      : selectedProject.methodology
+    : [];
+
   return (
     <section id="projects" className="w-full max-w-7xl px-4 md:px-10 lg:px-20 py-12">
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-10 gap-6">
@@ -1087,7 +1473,7 @@ const Projects: React.FC = () => {
               )}
 
               {/* 3. BUSINESS QUESTIONS / CORE OBJECTIVES */}
-              {selectedProject.businessQuestions && selectedProject.businessQuestions.length > 0 && (
+              {selectedBusinessQuestions && selectedBusinessQuestions.length > 0 && (
                 <div className="bg-[#0c3836] text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row gap-6 lg:gap-12 items-start shadow-lg">
                   <div className="lg:w-1/3 flex flex-col gap-2 shrink-0">
                     <span className="text-emerald-300 font-bold uppercase tracking-widest text-xs">
@@ -1098,7 +1484,7 @@ const Projects: React.FC = () => {
                     </h3>
                   </div>
                   <div className="lg:w-2/3 flex flex-col gap-3 w-full">
-                    {selectedProject.businessQuestions.map((q, idx) => (
+                    {selectedBusinessQuestions.map((q, idx) => (
                       <div key={idx} className="flex items-start gap-3.5 p-3 sm:p-4 rounded-xl bg-white/10 backdrop-blur border border-white/10">
                         <span className="font-mono text-emerald-300 font-bold text-sm shrink-0 mt-0.5">
                           0{idx + 1}
@@ -1181,7 +1567,7 @@ const Projects: React.FC = () => {
               </div>
 
               {/* 5. KEY INSIGHTS / FEATURE HIGHLIGHTS */}
-              {selectedProject.keyInsights && selectedProject.keyInsights.length > 0 && (
+              {selectedKeyInsights && selectedKeyInsights.length > 0 && (
                 <div className="flex flex-col gap-4">
                   <span className="text-emerald-700 font-bold uppercase tracking-widest text-xs">
                     {language === 'id' ? 'WAWASAN UTAMA & TEMUAN RISET' : 'KEY INSIGHTS & RESEARCH FINDINGS'}
@@ -1190,7 +1576,7 @@ const Projects: React.FC = () => {
                     {language === 'id' ? 'Hal menarik yang dihasilkan dari proyek riset ini.' : 'What stands out from this research work.'}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {selectedProject.keyInsights.map((insight, idx) => (
+                    {selectedKeyInsights.map((insight, idx) => (
                       <div
                         key={idx}
                         className="bg-white border border-slate-200/90 p-6 rounded-2xl flex flex-col gap-2.5 shadow-sm hover:border-emerald-400 hover:shadow-md transition-all"
@@ -1211,7 +1597,7 @@ const Projects: React.FC = () => {
               )}
 
               {/* 6. METHODOLOGY & PROCESS STEPS */}
-              {selectedProject.methodology && selectedProject.methodology.length > 0 && (
+              {selectedMethodology && selectedMethodology.length > 0 && (
                 <div className="flex flex-col gap-4 border-t border-slate-200 pt-8">
                   <span className="text-emerald-700 font-bold uppercase tracking-widest text-xs">
                     {language === 'id' ? 'METODOLOGI RISET & ALUR KERJA' : 'RESEARCH METHODOLOGY & PIPELINE'}
@@ -1220,7 +1606,7 @@ const Projects: React.FC = () => {
                     {language === 'id' ? 'Dari data mentah hingga rekomendasi teruji.' : 'From raw data to validated recommendations.'}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {selectedProject.methodology.map((m, idx) => (
+                    {selectedMethodology.map((m, idx) => (
                       <div
                         key={idx}
                         className="bg-slate-50 border border-slate-200/90 p-5 rounded-2xl flex flex-col gap-2 relative overflow-hidden"
