@@ -137,6 +137,13 @@ const projectTranslationsId: Record<
     fullDescription:
       'Kopi & Flour adalah desain UI/UX web editorial e-commerce dan pengalaman merek untuk roastery kopi spesialti dan bakery sourdough. Berakar pada perpaduan kehangatan Skandinavia (hygge) dan ketenangan wabi-sabi Jepang, antarmuka ini menciptakan suasana digital yang tenang dan penuh kesadaran. Mengharmoniskan penceritaan artisan—menyoroti biji kopi single-origin beretika dan fermentasi dingin 72 jam—dengan kepraktisan komersial, menghadirkan sistem "Pesan Lebih Awal", katalog produksi harian, langganan biji kopi, dan panduan lokasi santai untuk gerai Senopati.',
   },
+  13: {
+    title: 'Pengujian QA & Test Case Web Sakuin',
+    description:
+      'Dokumentasi pengujian manual Software Quality Assurance dan perancangan matriks test case komprehensif untuk aplikasi web manajemen keuangan Sakuin.',
+    fullDescription:
+      'Proyek Software Quality Assurance terstruktur yang melaksanakan pengujian manual menyeluruh (end-to-end manual testing) pada platform manajemen keuangan Sakuin. Proyek ini mencakup perancangan skenario pengujian, pembuatan test case positif dan negatif, audit konsistensi UI/UX, verifikasi fungsional fitur, serta pelaporan defect yang terdokumentasi rapi dalam lembar kerja spreadsheet untuk memastikan keandalan sistem dan pengalaman pengguna yang optimal.',
+  },
 };
 
 const Projects: React.FC = () => {
@@ -164,7 +171,7 @@ const Projects: React.FC = () => {
     };
   }, [selectedProject]);
 
-  const categories = ['All', 'UI/UX', 'Web Dev', 'Mobile', 'Data Analysis'];
+  const categories = ['All', 'UI/UX', 'Web Dev', 'Mobile', 'Data Analysis', 'QA Test'];
 
   const categoryLabels: Record<string, { en: string; id: string }> = {
     All: { en: 'All', id: 'Semua' },
@@ -172,6 +179,7 @@ const Projects: React.FC = () => {
     'Web Dev': { en: 'Web Dev', id: 'Web Dev' },
     Mobile: { en: 'Mobile', id: 'Mobile' },
     'Data Analysis': { en: 'Data Analysis', id: 'Analisis Data' },
+    'QA Test': { en: 'QA Test', id: 'QA Test' },
   };
 
   const projects: Project[] = [
@@ -833,6 +841,54 @@ const Projects: React.FC = () => {
       size: 'normal',
       link: "http://tiny.cc/designfaiq",
       figma: "http://tiny.cc/designfaiq"
+    },
+    {
+      id: 13,
+      title: "Sakuin Web QA Testing & Test Case",
+      category: "QA Test",
+      year: "2026",
+      image: "./projects/QASakuin.png",
+      description: "A comprehensive Software Quality Assurance manual test suite and test case matrix documentation for the Sakuin personal finance web application.",
+      fullDescription: "A structured Software Quality Assurance project conducting end-to-end manual testing on the Sakuin personal finance platform. This project encompasses test scenario design, positive and negative test case creation, UI/UX consistency auditing, functional verification, and defect reporting documented in a detailed test matrix spreadsheet to ensure high software reliability and seamless user flows.",
+      tags: ["Manual Testing", "Test Case Design", "Test Scenarios", "Bug Tracking", "Black Box Testing", "Google Sheets", "SDLC"],
+      metrics: [
+        { label: "Test Scope", value: "Functional & UI" },
+        { label: "Methodology", value: "Black Box" },
+        { label: "Execution", value: "Manual Testing" },
+        { label: "Documentation", value: "Spreadsheet Matrix" }
+      ],
+      businessQuestions: [
+        "How to design structured test scenarios covering both standard flows and edge-case negative inputs?",
+        "How to verify UI responsiveness, component styling, and data input validation across user journeys?",
+        "How to document test cases clearly with preconditions, reproducible steps, expected vs actual results, and severity ratings?"
+      ],
+      keyInsights: [
+        {
+          title: "Structured Test Case Architecture",
+          description: "Engineered comprehensive test matrices categorized by module, test scenario ID, preconditions, steps, test data, and expected outcomes."
+        },
+        {
+          title: "Positive & Negative Validation Suite",
+          description: "Executed thorough boundary value tests, numeric constraints, and form input validations to catch unexpected errors early."
+        },
+        {
+          title: "Cross-Device & UI Usability Auditing",
+          description: "Audited interface layout responsiveness, typography hierarchy, and visual consistency against modern design standards."
+        },
+        {
+          title: "Actionable Defect Reporting",
+          description: "Recorded defect severity levels, reproduction steps, and pass/fail indicators to support smooth developer collaboration and quick resolution."
+        }
+      ],
+      methodology: [
+        { step: "01", title: "Requirement Analysis", description: "Analyzed Sakuin web features, user journeys, and core financial transaction logic." },
+        { step: "02", title: "Test Plan & Scenario Design", description: "Drafted test scenarios covering onboarding, navigation, transaction logging, and budget tracking." },
+        { step: "03", title: "Test Case Execution", description: "Conducted systematic manual test passes, comparing actual outcomes against requirements." },
+        { step: "04", title: "Documentation & Reporting", description: "Compiled structured spreadsheet matrix with status flags, observations, and recommendations." }
+      ],
+      tools: ["Google Sheets", "Manual Testing", "Black Box Testing", "Chrome DevTools", "Test Scenarios", "Bug Lifecycle"],
+      size: 'normal',
+      link: "http://tiny.cc/qatestSakuin"
     }
   ];
 
@@ -994,7 +1050,7 @@ const Projects: React.FC = () => {
                 </p>
 
                 {/* Tech Tags */}
-                <div className="flex flex-wrap gap-2 pt-2">
+                <div className="flex flex-wrap gap-2 pt-2 pb-4 border-b border-slate-100">
                   {selectedProject.tags.map((tag, idx) => (
                     <span
                       key={idx}
@@ -1003,59 +1059,6 @@ const Projects: React.FC = () => {
                       {tag}
                     </span>
                   ))}
-                </div>
-
-                {/* Main Action CTAs */}
-                <div className="flex flex-wrap items-center gap-3 pt-4 border-b border-slate-200 pb-8">
-                  {selectedProject.category === 'UI/UX' ? (
-                    (selectedProject.figma || selectedProject.link) && (
-                      <a
-                        href={selectedProject.figma || selectedProject.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0c3836] hover:bg-[#072725] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#0c3836]/20 transition-all transform hover:-translate-y-0.5"
-                      >
-                        <FaFigma className="text-sm" />
-                        <span>{t('projects.figmaPrototype')}</span>
-                        <span className="material-symbols-outlined text-base">open_in_new</span>
-                      </a>
-                    )
-                  ) : (
-                    <>
-                      {selectedProject.link && (
-                        <a
-                          href={selectedProject.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0c3836] hover:bg-[#072725] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#0c3836]/20 transition-all transform hover:-translate-y-0.5"
-                        >
-                          <span>{t('projects.visitLive')}</span>
-                          <span className="material-symbols-outlined text-base">open_in_new</span>
-                        </a>
-                      )}
-
-                      {selectedProject.github && (
-                        <a
-                          href={selectedProject.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all transform hover:-translate-y-0.5"
-                        >
-                          <span className="material-symbols-outlined text-base">code</span>
-                          <span>{t('projects.githubRepo')}</span>
-                        </a>
-                      )}
-                    </>
-                  )}
-
-                  <a
-                    href="#contact"
-                    onClick={() => setSelectedProject(null)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-xs sm:text-sm shadow-sm transition-all"
-                  >
-                    <span>{t('projects.discussProject')}</span>
-                    <span className="material-symbols-outlined text-base">mail</span>
-                  </a>
                 </div>
               </div>
 
@@ -1274,6 +1277,30 @@ const Projects: React.FC = () => {
                       <span className="material-symbols-outlined text-base">open_in_new</span>
                     </a>
                   )
+                ) : selectedProject.category === 'QA Test' ? (
+                  <>
+                    {selectedProject.link && (
+                      <a
+                        href={selectedProject.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0c3836] hover:bg-[#072725] text-white font-bold text-xs sm:text-sm shadow-md transition-all"
+                      >
+                        <span className="material-symbols-outlined text-base">table_view</span>
+                        <span>{language === 'id' ? 'Buka Spreadsheet Test Case' : 'Open Test Case Spreadsheet'}</span>
+                        <span className="material-symbols-outlined text-base">open_in_new</span>
+                      </a>
+                    )}
+                    <a
+                      href="https://sakuin-zeta.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all"
+                    >
+                      <span>{language === 'id' ? 'Kunjungi Web Sakuin' : 'Visit Sakuin Web'}</span>
+                      <span className="material-symbols-outlined text-base">open_in_new</span>
+                    </a>
+                  </>
                 ) : (
                   <>
                     {selectedProject.link && (

@@ -12,15 +12,17 @@ const Skills: React.FC = () => {
   const { t } = useLanguage();
 
   const skills: SkillItem[] = [
+    { name: 'QA Testing', icon: 'fact_check' },
+    { name: 'Test Case Design', icon: 'checklist' },
     { name: 'ReactJS', icon: 'code' },
     { name: 'UI/UX Design', icon: 'brush' },
     { name: 'Figma', icon: <FaFigma className="text-[20px]" /> },
-    { name: 'Flutter', icon: 'phone_android' },
-    { name: 'Canva', icon: 'design_services' },
     { name: 'Python', icon: 'terminal' },
     { name: 'GoogleCollab', icon: <SiGooglecolab className="text-[20px]" /> },
     { name: 'HTML/CSS', icon: 'html' },
     { name: 'Data Analysis', icon: 'analytics' },
+    { name: 'Flutter', icon: 'phone_android' },
+    { name: 'Canva', icon: 'design_services' },
   ];
 
   return (

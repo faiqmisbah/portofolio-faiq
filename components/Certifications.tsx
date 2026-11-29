@@ -85,10 +85,10 @@ const certificationsData: Certification[] = [
   // --- COURSES & TRAINING ---
   {
     id: 'myskill-figma-uiux',
-    title: 'UI-UX Research and Design (Figma for UI/UX Design)',
+    title: 'Figma for UI/UX Design',
     provider: 'MySkill',
     period: '2026',
-    category: 'UI/UX & Product Design',
+    category: 'UI-UX Research and Design',
     type: 'course',
     icon: 'design_services',
     fullDescription:
@@ -118,6 +118,24 @@ const certificationsData: Certification[] = [
       'FigJam Introduction',
       'FigJam for Brainstorming & Ideation',
       'Operating FigJam'
+    ],
+  },
+  {
+    id: 'myskill-qa-intro',
+    title: 'Quality Assurance Introduction',
+    provider: 'MySkill',
+    period: '2026',
+    category: 'Software Quality Assurance',
+    type: 'course',
+    icon: 'verified_user',
+    fullDescription:
+      'A foundational Software Quality Assurance program by MySkill covering software testing fundamentals, test case design, defect tracking, and quality management throughout the Software Development Life Cycle (SDLC). The curriculum provides practical insights into test documentation, bug lifecycle management, and QA career readiness.',
+    driveLink: 'https://drive.google.com/drive/folders/1K6PL6qz07TvVXIGLy-C2a08nj8xuXS-F?usp=sharing',
+    courseWebsite: 'https://myskill.id/',
+    modules: [
+      'Quality Assurance Fundamental',
+      'Quality Assurance in Software Development Life Cycle (SDLC)',
+      'Quality Assurance Career Preparation'
     ],
   },
   {
@@ -216,9 +234,14 @@ const certTranslationsId: Record<string, { fullDescription?: string; category?: 
       'Sertifikasi resmi English Proficiency Test (EPrT®) yang diterbitkan oleh Pusat Bahasa Telkom University (No. 20353/SPi3-F/BHS/2026). Memvalidasi kemampuan komunikasi bahasa Inggris akademik dan profesional secara komprehensif pada Listening Comprehension, Structure & Written Expression (Tata Bahasa), dan Reading Comprehension dengan skor terverifikasi 460.',
   },
   'myskill-figma-uiux': {
-    category: 'UI/UX & Desain Produk',
+    category: 'UI-UX Research and Design',
     fullDescription:
       'Program intensif 22 modul praktik langsung desain UI/UX dan prototyping oleh MySkill menguasai Figma dan FigJam. Kurikulum mencakup siklus desain produk end-to-end: wireframing dasar, sistem desain yang skalabel, auto layout & varian komponen, panduan gaya, token desain, tata letak web & mobile responsif (dashboard, landing page, onboarding, checkout, profil), mockup UI hi-fi, prototyping interaktif dengan Figma Mirror, dan ideasi kolaboratif FigJam.',
+  },
+  'myskill-qa-intro': {
+    category: 'Software Quality Assurance',
+    fullDescription:
+      'Program pembelajaran Software Quality Assurance fundamental dari MySkill yang mencakup konsep dasar pengujian perangkat lunak, perancangan test case, pelacakan defect, dan penjaminan kualitas sepanjang Software Development Life Cycle (SDLC). Kurikulum membekali wawasan praktis seputar dokumentasi pengujian, siklus hidup bug, serta persiapan karier profesional di bidang QA.',
   },
   'anthropic-course': {
     category: 'AI & Sistem Agen Mandiri',
@@ -540,40 +563,9 @@ const Certifications: React.FC = () => {
                   {selectedCert.title}
                 </h2>
 
-                <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-4xl">
+                <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-4xl pb-4 border-b border-slate-100">
                   {selectedCertDescription}
                 </p>
-
-                {/* Primary Action Links */}
-                <div className="flex flex-wrap items-center gap-3 pt-3 border-b border-slate-200 pb-8">
-                  <a
-                    href={selectedCert.driveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0c3836] hover:bg-[#072725] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#0c3836]/20 transition-all transform hover:-translate-y-0.5"
-                  >
-                    <span className="material-symbols-outlined text-base">
-                      {selectedCert.type === 'certification' ? 'workspace_premium' : 'folder_open'}
-                    </span>
-                    <span>
-                      {selectedCert.type === 'certification' ? t('certs.viewCert') : t('certs.viewFolder')}
-                    </span>
-                    <span className="material-symbols-outlined text-base">open_in_new</span>
-                  </a>
-
-                  {selectedCert.courseWebsite && (
-                    <a
-                      href={selectedCert.courseWebsite}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all transform hover:-translate-y-0.5"
-                    >
-                      <span className="material-symbols-outlined text-base">language</span>
-                      <span>{t('certs.issuerWebsite')}</span>
-                      <span className="material-symbols-outlined text-base">open_in_new</span>
-                    </a>
-                  )}
-                </div>
               </div>
 
               {/* 2. PROGRAM OVERVIEW & METADATA CARDS */}

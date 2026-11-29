@@ -24,8 +24,8 @@ export const translations: Translations = {
   'hero.titleGradient': { en: 'Digital Solutions', id: 'Solusi Digital' },
   'hero.titleSuffix': { en: ' with Precision', id: ' dengan Presisi' },
   'hero.bio': {
-    en: "Hi, I'm Faiq Misbah Yazdi. A passionate developer and designer with expertise in UI/UX design, data analysis, and programming. I create intuitive digital experiences that solve real-world problems.",
-    id: 'Halo, saya Faiq Misbah Yazdi. Pengembang dan desainer berdedikasi dengan keahlian dalam desain UI/UX, analisis data, dan pemrograman. Saya menciptakan pengalaman digital intuitif yang memecahkan masalah nyata.',
+    en: "Hi, I'm Faiq Misbah Yazdi. Passionate in Software Quality Assurance (QA), web development, and UI/UX design. Focused on rigorous software testing, functional system reliability, and intuitive digital experiences.",
+    id: 'Halo, saya Faiq Misbah Yazdi. Berdedikasi di bidang Software Quality Assurance (QA), pengembangan web, dan desain UI/UX. Berfokus pada pengujian perangkat lunak yang teliti, keandalan fungsional sistem, serta pengalaman pengguna yang optimal.',
   },
   'hero.viewCv': { en: 'View CV', id: 'Lihat CV' },
   'hero.contactMe': { en: 'Contact Me', id: 'Hubungi Saya' },
@@ -39,8 +39,8 @@ export const translations: Translations = {
   // Skills
   'skills.title': { en: 'My Expertise', id: 'Keahlian Saya' },
   'skills.desc': {
-    en: 'Passionate about UI/UX design and data analysis, with strong programming skills. I blend creativity and analytics to build user-centered solutions that deliver measurable results.',
-    id: 'Berdedikasi dalam desain UI/UX dan analisis data, didukung keterampilan pemrograman yang solid. Memadukan kreativitas dan analitika untuk membangun solusi yang berpusat pada pengguna serta memberikan hasil terukur.',
+    en: 'Focused on Software Quality Assurance (QA), backed by programming and interface design skills. Combining meticulous test case design with functional analysis to deliver reliable, defect-free digital products.',
+    id: 'Berfokus pada Software Quality Assurance (QA), didukung pemahaman pemrograman dan desain antarmuka. Memadukan ketelitian pengujian test case dengan analisis fungsional untuk memastikan produk digital andal dan bebas defect.',
   },
 
   // Projects
