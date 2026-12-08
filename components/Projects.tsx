@@ -43,6 +43,7 @@ export interface Project {
   link?: string;
   github?: string;
   figma?: string;
+  targetWeb?: string;
 }
 
 const projectTranslationsId: Record<
@@ -510,6 +511,78 @@ const projectTranslationsId: Record<
       { step: '02', title: 'Rencana & Desain Skenario Uji', description: 'Menyusun skenario pengujian yang mencakup onboarding, navigasi menu, pencatatan transaksi, dan pelacakan anggaran.' },
       { step: '03', title: 'Eksekusi Test Case', description: 'Melaksanakan pengujian manual fungsional dan antarmuka secara sistematis, mencocokkan hasil aktual dengan spesifikasi.' },
       { step: '04', title: 'Dokumentasi & Pelaporan', description: 'Menyusun matriks spreadsheet terstruktur lengkap dengan status kelulusan, catatan temuan, dan rekomendasi perbaikan.' }
+    ]
+  },
+  14: {
+    title: 'Manual QA Testing — SauceDemo (Swag Labs)',
+    description:
+      'Pengujian fungsional manual end-to-end pada aplikasi e-commerce SauceDemo dengan 16 skenario test case (93,8% Pass Rate) dan laporan bug terstruktur.',
+    fullDescription:
+      'Dokumentasi pengujian fungsional manual (Manual Functional Testing) pada aplikasi web e-commerce SauceDemo (Swag Labs). Proyek ini mencakup perancangan 16 skenario positive dan negative testing menggunakan teknik Equivalence Partitioning dan Boundary Testing pada alur Authentication, Product Sorting, Cart Management, Checkout Flow, dan Session Management, dengan Pass Rate 93,8% serta temuan 1 bug kritis (BUG-001: empty cart checkout).',
+    businessQuestions: [
+      'Bagaimana merancang 16 skenario positive dan negative testing pada alur login, sorting produk, keranjang, checkout, dan manajemen sesi?',
+      'Bagaimana memvalidasi kontrol akses keamanan terhadap halaman internal (/inventory.html) tanpa autentikasi?',
+      'Bagaimana mendeteksi celah validasi bisnis pada alur checkout dengan keranjang kosong (BUG-001) beserta langkah reproduksinya?'
+    ],
+    keyInsights: [
+      {
+        title: 'Cakupan Uji 100% & Pass Rate 93,8%',
+        description: 'Mengeksekusi seluruh 16 test case (9 Positive, 7 Negative) dengan hasil 15 Pass dan 1 Fail tanpa ada skenario yang terlewat.'
+      },
+      {
+        title: 'Temuan Bug Kritis (BUG-001 — High Severity)',
+        description: 'Mengidentifikasi celah di mana user tetap dapat menyelesaikan checkout hingga halaman konfirmasi meskipun keranjang belanja kosong ($0.00).'
+      },
+      {
+        title: 'Validasi Keamanan Sesi & Anomali UI',
+        description: 'Menguji akses langsung URL tanpa login (TC-015) serta mendeteksi anomali gambar produk pada akun problem_user (TC-016).'
+      },
+      {
+        title: 'Pelaporan Defect Standar Industri',
+        description: 'Mendokumentasikan laporan bug lengkap dengan Steps to Reproduce, Expected vs Actual Result, dampak bisnis, serta Severity & Priority.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Analisis Alur E-Commerce', description: 'Memetakan modul inti: Login, Products, Cart, Checkout, dan Session Management pada SauceDemo.' },
+      { step: '02', title: 'Desain Test Case', description: 'Merancang 16 skenario menggunakan Equivalence Partitioning & Negative Testing di Google Sheets.' },
+      { step: '03', title: 'Eksekusi Pengujian Manual', description: 'Menjalankan seluruh test case pada Chrome Desktop dengan berbagai akun uji (standard_user, locked_out_user, problem_user).' },
+      { step: '04', title: 'Laporan Bug & Metrik QA', description: 'Menyusun dokumentasi spreadsheet lengkap dengan status Pass/Fail dan laporan BUG-001.' }
+    ]
+  },
+  15: {
+    title: 'REST API Testing — JSONPlaceholder',
+    description:
+      'Pengujian fungsional dan validasi error handling REST API menggunakan Postman pada 14 skenario CRUD, nested endpoint, query params, dengan rata-rata response time 370 ms.',
+    fullDescription:
+      'Dokumentasi pengujian fungsional dan validasi penanganan error (error handling) pada REST API menggunakan Postman terhadap layanan publik JSONPlaceholder. Mencakup 14 skenario pengujian (10 Positive, 4 Negative) pada endpoint /posts, /comments, /users, dan /todos dengan Pass Rate 85,7%, rata-rata response time 370 ms (SLA < 1000 ms), Saved Examples di Postman Collection v2.1, serta temuan 2 bug validasi dan keamanan.',
+    businessQuestions: [
+      'Bagaimana menguji operasi CRUD lengkap (GET, POST, PUT, PATCH, DELETE), query parameters, dan nested endpoints menggunakan Postman?',
+      'Bagaimana memverifikasi kepatuhan waktu respons API terhadap batas SLA (< 1000 ms)?',
+      'Bagaimana mendeteksi kelemahan validasi input (empty body) dan kebocoran stack trace (Information Disclosure) melalui negative testing?'
+    ],
+    keyInsights: [
+      {
+        title: '14 Skenario API & Rata-rata Response Time 370 ms',
+        description: 'Mengeksekusi 10 skenario Positive dan 4 Negative dengan Pass Rate 85,7% dan seluruh respons berada di bawah batas SLA 1000 ms.'
+      },
+      {
+        title: 'Temuan BUG-001 — Validasi Body Kosong',
+        description: 'Endpoint POST /posts menerima body kosong {} dan mengembalikan 201 Created alih-alih menolak dengan 400 Bad Request.'
+      },
+      {
+        title: 'Temuan BUG-002 — Kebocoran Stack Trace (High Severity)',
+        description: 'Payload JSON rusak memicu 500 Internal Server Error beserta eksposur stack trace direktori internal server dalam format HTML.'
+      },
+      {
+        title: 'Koleksi Postman v2.1 & Saved Examples',
+        description: 'Menyertakan file koleksi Postman siap pakai lengkap dengan konfigurasi endpoint, body, dan contoh respons tersimpan.'
+      }
+    ],
+    methodology: [
+      { step: '01', title: 'Pemetaan Endpoint', description: 'Mengidentifikasi modul target /posts, /comments, /users, dan /todos pada JSONPlaceholder.' },
+      { step: '02', title: 'Konfigurasi Koleksi Postman', description: 'Menyusun 14 request pengujian CRUD, nested endpoint, dan skenario negatif di Postman.' },
+      { step: '03', title: 'Eksekusi & Pengukuran SLA', description: 'Menjalankan pengujian, mencatat status HTTP aktual, waktu respons (ms), serta menyimpan Saved Examples.' },
+      { step: '04', title: 'Defect & Dokumentasi', description: 'Mendokumentasikan BUG-001 & BUG-002 beserta metrik QA pada spreadsheet dan repositori GitHub.' }
     ]
   },
 };
@@ -1256,7 +1329,107 @@ const Projects: React.FC = () => {
       ],
       tools: ["Google Sheets", "Manual Testing", "Black Box Testing", "Chrome DevTools", "Test Scenarios", "Bug Lifecycle"],
       size: 'normal',
-      link: "http://tiny.cc/qatestSakuin"
+      link: "http://tiny.cc/qatestSakuin",
+      targetWeb: "https://sakuin-zeta.vercel.app/"
+    },
+    {
+      id: 14,
+      title: "Manual QA Testing — SauceDemo (Swag Labs)",
+      category: "QA Test",
+      year: "2026",
+      image: "./projects/QASaucedemo.png",
+      description: "End-to-end manual functional testing on the SauceDemo e-commerce web app featuring 16 test cases (93.8% Pass Rate) and structured defect reporting.",
+      fullDescription: "Comprehensive Manual Functional Testing documentation for the SauceDemo (Swag Labs) e-commerce web application. This project covers 16 positive and negative test scenarios designed with Equivalence Partitioning and Boundary Testing across Authentication, Product Sorting, Cart Management, Checkout Flow, and Session Management—achieving a 93.8% Pass Rate and uncovering 1 high-severity functional defect (BUG-001: empty cart checkout).",
+      tags: ["Manual Testing", "Equivalence Partitioning", "Negative Testing", "Bug Reporting", "Google Sheets", "E-Commerce QA"],
+      metrics: [
+        { label: "Total Test Cases", value: "16 Scenarios" },
+        { label: "Pass Rate", value: "93.8% (15/16)" },
+        { label: "Bugs Found", value: "1 High Severity" },
+        { label: "Test Coverage", value: "100% Executed" }
+      ],
+      businessQuestions: [
+        "How to design 16 positive and negative test scenarios across login, product sorting, cart, checkout, and session management?",
+        "How to validate security access control against direct URL access (/inventory.html) without authentication?",
+        "How to identify and document business logic flaws in empty-cart checkout (BUG-001) with clear reproduction steps?"
+      ],
+      keyInsights: [
+        {
+          title: "100% Execution & 93.8% Pass Rate",
+          description: "Executed all 16 test cases (9 Positive, 7 Negative) with 15 Passed, 1 Failed, and zero blocked scenarios."
+        },
+        {
+          title: "Critical Defect Found (BUG-001 — High Severity)",
+          description: "Discovered that users can complete the checkout flow up to order confirmation even with an empty cart ($0.00)."
+        },
+        {
+          title: "Session Security & UI Anomaly Validation",
+          description: "Verified unauthorized URL redirect behavior (TC-015) and detected broken/duplicate product images on problem_user (TC-016)."
+        },
+        {
+          title: "Industry-Standard Defect Reporting",
+          description: "Documented full bug reports with Steps to Reproduce, Expected vs Actual Result, business impact, and Severity/Priority."
+        }
+      ],
+      methodology: [
+        { step: "01", title: "E-Commerce Flow Analysis", description: "Mapped core modules: Login, Products, Cart, Checkout, and Session Management on SauceDemo." },
+        { step: "02", title: "Test Case Design", description: "Designed 16 scenarios using Equivalence Partitioning & Negative Testing in Google Sheets." },
+        { step: "03", title: "Manual Test Execution", description: "Executed all test cases on Chrome Desktop across multiple test accounts (standard_user, locked_out_user, problem_user)." },
+        { step: "04", title: "Bug Report & QA Metrics", description: "Compiled complete spreadsheet documentation with Pass/Fail status and BUG-001 report." }
+      ],
+      tools: ["Google Sheets", "Manual Testing", "Chrome DevTools", "Equivalence Partitioning", "Bug Tracking"],
+      size: 'normal',
+      link: "http://tiny.cc/qatestSaucedemo",
+      targetWeb: "https://www.saucedemo.com/"
+    },
+    {
+      id: 15,
+      title: "REST API Testing — JSONPlaceholder",
+      category: "QA Test",
+      year: "2026",
+      image: "./projects/QAAPIJSON.png",
+      description: "Functional REST API testing and error-handling validation using Postman across 14 CRUD, nested endpoint, and query param scenarios with 370 ms avg response time.",
+      fullDescription: "Functional and error-handling REST API testing documentation using Postman against JSONPlaceholder. Covers 14 test scenarios (10 Positive, 4 Negative) across /posts, /comments, /users, and /todos endpoints with an 85.7% Pass Rate, 370 ms average response time (SLA < 1000 ms), Saved Examples in Postman Collection v2.1, and 2 documented validation and security defects.",
+      tags: ["Postman", "REST API Testing", "CRUD", "Negative Testing", "SLA Validation", "JSON", "Bug Reporting"],
+      metrics: [
+        { label: "Total Test Cases", value: "14 Scenarios" },
+        { label: "Pass Rate", value: "85.7% (12/14)" },
+        { label: "Avg Response Time", value: "370 ms (<1s SLA)" },
+        { label: "Bugs Found", value: "2 Defects" }
+      ],
+      businessQuestions: [
+        "How to test full CRUD operations (GET, POST, PUT, PATCH, DELETE), query parameters, and nested endpoints in Postman?",
+        "How to verify API response time compliance against the < 1000 ms SLA threshold?",
+        "How to uncover input validation gaps (empty body) and stack trace leaks (Information Disclosure) via negative testing?"
+      ],
+      keyInsights: [
+        {
+          title: "14 API Scenarios & 370 ms Avg Response Time",
+          description: "Executed 10 Positive and 4 Negative scenarios with an 85.7% Pass Rate and all responses within the < 1000 ms SLA."
+        },
+        {
+          title: "BUG-001 — Empty Request Body Accepted",
+          description: "POST /posts accepted an empty {} body and returned 201 Created instead of rejecting with 400 Bad Request."
+        },
+        {
+          title: "BUG-002 — Stack Trace Leak (High Severity)",
+          description: "Malformed JSON payload triggered a 500 Internal Server Error exposing internal server directory stack traces in HTML."
+        },
+        {
+          title: "Postman Collection v2.1 & Saved Examples",
+          description: "Delivered a ready-to-run Postman collection complete with endpoint configurations, payloads, and saved response examples."
+        }
+      ],
+      methodology: [
+        { step: "01", title: "Endpoint Mapping", description: "Identified target modules /posts, /comments, /users, and /todos on JSONPlaceholder." },
+        { step: "02", title: "Postman Collection Setup", description: "Built 14 CRUD, nested endpoint, and negative test requests in Postman." },
+        { step: "03", title: "Execution & SLA Tracking", description: "Ran requests, recorded actual HTTP status codes and response times (ms), and saved response examples." },
+        { step: "04", title: "Defect & GitHub Docs", description: "Documented BUG-001 & BUG-002 with QA metrics in Google Sheets and GitHub repository." }
+      ],
+      tools: ["Postman", "REST API", "Google Sheets", "JSON", "HTTP Methods", "GitHub"],
+      size: 'normal',
+      link: "http://tiny.cc/qatestAPIJSON",
+      targetWeb: "https://jsonplaceholder.typicode.com/",
+      github: "https://github.com/faiqmisbah/QATestAPIJSON"
     }
   ];
 
@@ -1677,15 +1850,28 @@ const Projects: React.FC = () => {
                         <span className="material-symbols-outlined text-base">open_in_new</span>
                       </a>
                     )}
-                    <a
-                      href="https://sakuin-zeta.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all"
-                    >
-                      <span>{language === 'id' ? 'Kunjungi Web Sakuin' : 'Visit Sakuin Web'}</span>
-                      <span className="material-symbols-outlined text-base">open_in_new</span>
-                    </a>
+                    {selectedProject.targetWeb && (
+                      <a
+                        href={selectedProject.targetWeb}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all"
+                      >
+                        <span>{language === 'id' ? 'Kunjungi Web Target' : 'Visit Target Web'}</span>
+                        <span className="material-symbols-outlined text-base">open_in_new</span>
+                      </a>
+                    )}
+                    {selectedProject.github && (
+                      <a
+                        href={selectedProject.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all"
+                      >
+                        <span className="material-symbols-outlined text-base">code</span>
+                        <span>{t('projects.githubRepo')}</span>
+                      </a>
+                    )}
                   </>
                 ) : (
                   <>
