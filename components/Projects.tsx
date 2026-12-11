@@ -612,14 +612,14 @@ const Projects: React.FC = () => {
     };
   }, [selectedProject]);
 
-  const categories = ['All', 'UI/UX', 'Web Dev', 'Mobile', 'Data Analysis', 'QA Test'];
+  const categories = ['All', 'UI/UX', 'Web Dev', 'Mobile', 'Machine Learning', 'QA Test'];
 
   const categoryLabels: Record<string, { en: string; id: string }> = {
     All: { en: 'All', id: 'Semua' },
     'UI/UX': { en: 'UI/UX', id: 'UI/UX' },
     'Web Dev': { en: 'Web Dev', id: 'Web Dev' },
     Mobile: { en: 'Mobile', id: 'Mobile' },
-    'Data Analysis': { en: 'Data Analysis', id: 'Analisis Data' },
+    'Machine Learning': { en: 'Machine Learning', id: 'Machine Learning' },
     'QA Test': { en: 'QA Test', id: 'QA Test' },
   };
 
@@ -943,7 +943,7 @@ const Projects: React.FC = () => {
     {
       id: 8,
       title: "Music Recommender System",
-      category: "Data Analysis",
+      category: "Machine Learning",
       year: "2026",
       image: "./projects/SisRekMusik.png",
       description: "A 5-Fold Cross Validation study implementing a Content-Based Filtering music recommendation system powered by Word Embeddings and FAISS indexing.",
@@ -1010,7 +1010,7 @@ const Projects: React.FC = () => {
     {
       id: 9,
       title: "Movie Recommender System",
-      category: "Data Analysis",
+      category: "Machine Learning",
       year: "2026",
       image: "./projects/SisRekMovie.png",
       description: "An explainable hybrid movie recommendation system combining Matrix Factorization (40%) and Content-Based Filtering (60%) with temporal evaluation and transparent reasoning.",
@@ -1087,7 +1087,7 @@ const Projects: React.FC = () => {
     {
       id: 10,
       title: "Novel Recommender System",
-      category: "Data Analysis",
+      category: "Machine Learning",
       year: "2026",
       image: "./projects/SisRekNovel.png",
       description: "An explainable hybrid novel recommendation system combining Collaborative Filtering (90%) and Content-Based Filtering (10%) with cold-start evaluation, diversity analysis, and transparent recommendation scores.",
